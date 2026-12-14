@@ -8,7 +8,7 @@ decimal rabattProzent;
 decimal rabattbetrag;
 decimal endtotal;
 
-// s
+// Eingaben
 Console.WriteLine("Artikelname eingeben:");
 artikelname = Console.ReadLine();
 
