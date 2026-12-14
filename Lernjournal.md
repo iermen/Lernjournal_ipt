@@ -1,4 +1,5 @@
-Lernportfolio
+Lernjournal IPT1
+
 
 24.08.2026
 
@@ -225,3 +226,122 @@ In meinem Fall muss die grösste Rabattgrenze zuerst überprüft werden. Wenn di
 Für Geldbeträge verwende ich weiterhin den Datentyp decimal. Mit ToString("F2") kann ich ausserdem sicherstellen, dass die Preise mit zwei Nachkommastellen angezeigt werden.
 
 Noch nicht gelöst ist das Problem, dass das Programm abstürzt, wenn jemand statt einer Zahl ein Wort wie «drei» eingibt. In der nächsten Lernsession (LS7) möchte ich dieses Problem mit int.TryParse und einer Schleife beheben.
+
+
+
+30.11.2026
+
+1. Worum ging es heute?
+
+In LS8 habe ich mein Mensa-Programm aus den vorherigen Lernsessionen erweitert. Dabei ging es hauptsächlich darum, Schleifen in C# zu verwenden.
+
+Zuerst habe ich den aktuellen Stand meines Programms angeschaut und festgehalten, wie die Menge, der Rabatt und die Ausgabe bisher verarbeitet werden.
+
+Anschliessend habe ich zwei verschiedene Schleifen eingebaut. Mit einer do while-Schleife soll die Menge so lange erneut abgefragt werden, bis eine gültige Menge grösser als 0 eingegeben wurde. Mit einer for-Schleife sollen ausserdem für jeden bestellten Artikel nummerierte Etiketten ausgegeben werden.
+
+Zum Schluss habe ich die Schleifen mit verschiedenen Mengen getestet und einen Fehler bei der Anzahl der ausgegebenen Etiketten untersucht.
+
+2. Was habe ich gelernt?
+
+Zählergesteuerte Schleifen (for):
+
+Ich habe gelernt, dass sich eine for-Schleife besonders eignet, wenn bereits bekannt ist, wie oft etwas wiederholt werden soll.
+
+In meinem Mensa-Programm ist die Menge der bestellten Artikel bereits bekannt. Deshalb kann ich die Schleife genau so oft ausführen, wie Artikel bestellt wurden.
+
+Beispielsweise soll bei einer Menge von 4 Folgendes ausgegeben werden:
+
+Etikett 1: Apfelschorle
+Etikett 2: Apfelschorle
+Etikett 3: Apfelschorle
+Etikett 4: Apfelschorle
+
+
+Bedingungsgesteuerte Schleifen (while und do while):
+
+Ich habe gelernt, dass man bedingungsgesteuerte Schleifen verwendet, wenn eine Wiederholung von einer bestimmten Bedingung abhängt.
+
+Bei meinem Programm soll die Mengeneingabe so lange wiederholt werden, bis eine gültige Menge eingegeben wurde.
+
+Eine do while-Schleife passt hier besonders gut, weil der Code mindestens einmal ausgeführt wird. Danach wird überprüft, ob die eingegebene Menge noch ungültig ist.
+
+In meinem Fall wird die Eingabe wiederholt, solange die Menge kleiner oder gleich 0 ist.
+
+
+Auf die richtigen Bedingungen achten:
+
+Ein wichtiger Punkt war der Unterschied zwischen < und <=.
+
+Wenn ich bei einer for-Schleife i < menge verwende, wird der letzte Durchlauf ausgelassen. Bei einer Menge von 4 entstehen dadurch nur drei Etiketten.
+
+Mit i <= menge wird auch der letzte Wert berücksichtigt. Dadurch entstehen genau vier Etiketten.
+
+
+Testen mit Grenz- und Normalfällen:
+
+Ich habe gelernt, dass man Schleifen mit verschiedenen Werten testen sollte. Besonders wichtig sind Grenzfälle wie 0 und 1 sowie normale Werte wie 4.
+
+So kann ich überprüfen, ob die Schleife zu oft, zu wenig oder genau richtig ausgeführt wird.
+
+Git-Begriffe
+
+Ausserdem habe ich wichtige Begriffe rund um Git und GitHub wiederholt:
+
+Issue: Eine Aufgabe oder ein Problem.
+Branch: Ein eigener Arbeitszweig.
+Commit: Ein Speicherpunkt mit Änderungen.
+Push: Änderungen zu GitHub hochladen.
+Pull: Änderungen von GitHub holen.
+Pull Request: Ein Vorschlag für Änderungen.
+Review: Änderungen kontrollieren.
+Merge: Änderungen zusammenführen.
+Clone: Ein Repository auf den eigenen Computer kopieren.
+Repository: Ein Projekt mit Dateien und Git-Geschichte.
+
+3. Was habe ich konkret gemacht?
+
+KN1: Den individuellen Prüfungsauftrag gemäss Aufgabenstellung bearbeitet und abgegeben.
+Ist-Analyse: Mein bestehendes Mensa-Programm aus LS6 geöffnet und angeschaut, wie Menge, Rabatt und Ausgabe verarbeitet werden.
+Modellierung: Den PAP um eine Wiederholung der Mengeneingabe ergänzt. Bei einer ungültigen Menge soll das Programm zur Eingabe zurückspringen.
+Umsetzung: Eine do while-Schleife eingebaut, damit ungültige Mengen erneut abgefragt werden.
+Etiketten: Eine for-Schleife programmiert, die für jeden bestellten Artikel ein nummeriertes Etikett ausgibt.
+Fehleranalyse: Den Fehler bei der Anzahl Etiketten untersucht und festgestellt, dass die Bedingung mit < den letzten Durchlauf auslässt.
+Testen: Die Eingabefolge 0 → -3 → 4 sowie die Mengen 1 und 4 getestet.
+
+4. Pflichttests (SOLL)
+
+Test               |  Eingabe / Menge  |    Erwartetes Ergebnis      
+Ungültige Menge    |  0                |    Fehlermeldung und erneute Eingabe
+                   |                   |
+Ungültige Menge    | -3                |    Fehlermeldung und erneute Eingabe
+                   |                   |
+Gültige Menge      | 4                 |    Menge wird übernommen
+                   |                   |
+Grenzfall          | 1                 |    Genau ein Etikett
+                   |                   |
+Normalfall         | 3                 |    Genau drei Etiketten
+
+
+Bei der wiederholten Mengeneingabe lautet die Testfolge:
+
+Menge 0 → ungültig, erneute Eingabe.
+
+Menge -3 → ungültig, erneute Eingabe.
+
+Menge 4 → gültig, Menge wird übernommen.
+
+Bei der Etikettenausgabe muss die Anzahl der ausgegebenen Zeilen immer genau der eingegebenen Menge entsprechen.
+
+5. Was nehme ich mit?
+
+Ich habe gelernt, dass es unterschiedliche Schleifen für unterschiedliche Situationen gibt.
+
+Eine for-Schleife verwende ich, wenn ich bereits weiss, wie oft etwas wiederholt werden muss. Eine do while-Schleife eignet sich, wenn eine Eingabe mindestens einmal erfolgen muss und so lange wiederholt werden soll, bis eine Bedingung erfüllt ist.
+
+Ausserdem muss ich bei Schleifen besonders auf die Bedingungen achten. Ein kleines Zeichen wie < oder <= kann bereits dazu führen, dass ein Durchlauf fehlt.
+
+Durch Tests mit 0, 1 und 4 kann ich solche Fehler erkennen und überprüfen, ob mein Programm richtig funktioniert.
+
+6. Nächster Schritt
+
+Als Nächstes möchte ich die verschiedenen Schleifen nochmals üben und sicherstellen, dass ich sie selbstständig richtig einsetzen kann. Besonders möchte ich darauf achten, die passenden Bedingungen zu verwenden und meine Programme mit Grenzfällen zu testen.
